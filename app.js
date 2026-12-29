@@ -694,40 +694,49 @@
 
   // ============================================================
   // Guaranteed Zero-Clip Auto-Fit Engine (EVERY single page!)
-  // Measures natural content height vs visible page height and
-  // scales down any overflowing page cleanly with zero clipping.
+  // Shrinks base font-size (px) on .page-fit-inner — since ALL
+  // child sizes/line-heights/margins use pure `em` units, every
+  // element scales cleanly in native layout flow with ZERO zoom
+  // quirks, ZERO wrapping glitches, and ZERO cut-off lines!
   // ============================================================
   function fitAllPages() {
+    const basePx = state.isMobile ? 14.5 : 15.5;
+    const minPx = 7.5;
+
     document.querySelectorAll(".page-scroll-body").forEach((box) => {
       const inner = box.querySelector(".page-fit-inner");
       if (!inner) return;
 
-      // Reset prior scale/fallback before measuring
-      inner.style.transform = "";
-      inner.style.width = "";
-      inner.style.marginBottom = "";
+      inner.style.fontSize = `${basePx}px`;
       inner.style.zoom = "";
+      inner.style.transform = "";
+      box.scrollTop = 0;
       box.classList.remove("is-overflow-fallback");
       box.style.justifyContent = "center";
 
       const availH = box.clientHeight;
       if (availH <= 0) return;
 
-      const naturalH = inner.scrollHeight;
-      if (naturalH > availH + 1) {
-        let ratio = Math.max(0.5, (availH - 6) / naturalH);
+      let px = basePx;
+      if (inner.scrollHeight > availH - 2) {
         box.style.justifyContent = "flex-start";
-        // Use CSS zoom (Baseline across modern Chrome/Edge/Safari/Firefox) so layout height
-        // and hit targets for clickable TOC items shrink cleanly with zero cut-off lines.
-        inner.style.zoom = ratio.toFixed(3);
-
-        // Tight safety loop in case Tamil line-height rounding still overflows by a few px
-        for (let attempt = 0; attempt < 4 && box.scrollHeight > box.clientHeight + 1; attempt++) {
-          ratio = Math.max(0.45, ratio * ((box.clientHeight - 4) / box.scrollHeight));
-          inner.style.zoom = ratio.toFixed(3);
+        // Binary search for the LARGEST crisp font-size where 100% fits cleanly!
+        let lo = minPx;
+        let hi = basePx;
+        for (let i = 0; i < 12; i++) {
+          const mid = (lo + hi) / 2;
+          inner.style.fontSize = `${mid.toFixed(2)}px`;
+          if (inner.scrollHeight <= availH - 4) {
+            lo = mid;
+          } else {
+            hi = mid;
+          }
         }
+        px = lo;
+        inner.style.fontSize = `${Math.floor(px * 10) / 10}px`;
 
-        if (box.scrollHeight > box.clientHeight + 2) {
+        // Safety fallback only if mathematically still taller at minPx
+        if (inner.scrollHeight > availH + 1) {
           box.classList.add("is-overflow-fallback");
         }
       }
