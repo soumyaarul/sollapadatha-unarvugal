@@ -345,6 +345,116 @@
       </div>`;
   }
 
+  // ============================================================
+  // Option B: 5 Minimal Classy Animated 3D Chapter Illustrations
+  // ============================================================
+  function buildChapterArtSVG(chapterIdx) {
+    const arts = [
+      // Ch 01: நான் எனக்குள் தொலைந்த நாட்கள் — Glowing Crescent Moon & Breeze
+      `<svg class="chapter-art-svg" viewBox="0 0 180 116" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+         <defs>
+           <radialGradient id="moonAura" cx="50%" cy="50%" r="50%">
+             <stop offset="0%" stop-color="#dfa941" stop-opacity="0.34"/>
+             <stop offset="100%" stop-color="#dfa941" stop-opacity="0"/>
+           </radialGradient>
+         </defs>
+         <circle cx="90" cy="54" r="46" fill="url(#moonAura)"/>
+         <g class="ch-moon-float">
+           <path d="M104 28 A26 26 0 1 0 110 74 A21 21 0 1 1 104 28 Z" fill="#c9932c" opacity="0.9"/>
+         </g>
+         <circle class="ch-star-twinkle" cx="56" cy="34" r="2.2" fill="#b88428"/>
+         <circle class="ch-star-twinkle d2" cx="128" cy="32" r="1.8" fill="#b88428"/>
+         <circle class="ch-star-twinkle d3" cx="136" cy="64" r="2.1" fill="#b88428"/>
+         <path class="ch-breeze" d="M36 92 Q72 80 108 92 T150 86" fill="none" stroke="#8a6c34" stroke-width="1.6" stroke-linecap="round"/>
+         <path class="ch-breeze" style="animation-delay:1.1s" d="M48 102 Q82 94 118 102" fill="none" stroke="#8a6c34" stroke-width="1.1" stroke-linecap="round" opacity="0.6"/>
+       </svg>`,
+
+      // Ch 02: காதல், ஒரு சொல்லாத கவிதை — Gentle Heart Line & Floating Petals
+      `<svg class="chapter-art-svg" viewBox="0 0 180 116" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+         <defs>
+           <radialGradient id="loveAura" cx="50%" cy="50%" r="50%">
+             <stop offset="0%" stop-color="#c96f7b" stop-opacity="0.28"/>
+             <stop offset="100%" stop-color="#c96f7b" stop-opacity="0"/>
+           </radialGradient>
+         </defs>
+         <circle cx="90" cy="58" r="44" fill="url(#loveAura)"/>
+         <g class="ch-heart-glow">
+           <path d="M90 82 C62 64, 52 46, 66 34 C76 26, 86 33, 90 42 C94 33, 104 26, 114 34 C128 46, 118 64, 90 82 Z" fill="none" stroke="#a8505e" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+           <path d="M90 74 C70 60, 62 47, 72 39 C78 34, 86 39, 90 45 C94 39, 102 34, 108 39 C118 47, 110 60, 90 74 Z" fill="#c96f7b" opacity="0.16"/>
+         </g>
+         <path class="ch-petal" d="M52 38 C58 30, 66 34, 62 42 C58 46, 50 44, 52 38 Z" fill="#c26c78" opacity="0.72"/>
+         <path class="ch-petal p2" d="M116 28 C122 20, 130 24, 126 32 C122 36, 114 34, 116 28 Z" fill="#d4935c" opacity="0.65"/>
+         <path class="ch-petal p3" d="M74 18 C79 12, 85 15, 82 21 C79 24, 73 23, 74 18 Z" fill="#c26c78" opacity="0.58"/>
+       </svg>`,
+
+      // Ch 03: பிரிவின் பக்கங்கள் — Soft Falling Rain & Folded Letter / Leaf
+      `<svg class="chapter-art-svg" viewBox="0 0 180 116" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+         <g class="ch-raindrop" stroke="#6c7b96" stroke-width="1.5" stroke-linecap="round">
+           <line x1="52" y1="22" x2="48" y2="34"/>
+         </g>
+         <g class="ch-raindrop r2" stroke="#6c7b96" stroke-width="1.5" stroke-linecap="round">
+           <line x1="74" y1="14" x2="70" y2="26"/>
+         </g>
+         <g class="ch-raindrop r3" stroke="#6c7b96" stroke-width="1.5" stroke-linecap="round">
+           <line x1="114" y1="18" x2="110" y2="30"/>
+         </g>
+         <g class="ch-raindrop r4" stroke="#6c7b96" stroke-width="1.5" stroke-linecap="round">
+           <line x1="132" y1="26" x2="128" y2="38"/>
+         </g>
+         <g class="ch-leaf-sway">
+           <rect x="60" y="54" width="60" height="40" rx="4" fill="#efe6d6" stroke="#8a7a68" stroke-width="1.5"/>
+           <path d="M60 56 L90 77 L120 56" fill="none" stroke="#8a7a68" stroke-width="1.5" stroke-linejoin="round"/>
+           <circle cx="90" cy="77" r="3.4" fill="#9c4f57" opacity="0.85"/>
+         </g>
+         <path d="M44 102 Q90 96 136 102" fill="none" stroke="#8a7a68" stroke-width="1" opacity="0.38"/>
+       </svg>`,
+
+      // Ch 04: உறவுகளின் நிழல் — Branch Silhouette & Warm Swinging Lantern
+      `<svg class="chapter-art-svg" viewBox="0 0 180 116" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+         <defs>
+           <radialGradient id="lanternGlow" cx="50%" cy="50%" r="50%">
+             <stop offset="0%" stop-color="#e5a638" stop-opacity="0.52"/>
+             <stop offset="100%" stop-color="#e5a638" stop-opacity="0"/>
+           </radialGradient>
+         </defs>
+         <path d="M18 18 Q74 8 158 22" fill="none" stroke="#5d4c3e" stroke-width="2.6" stroke-linecap="round"/>
+         <path d="M46 15 C42 22, 34 24, 32 18 C36 14, 42 12, 46 15 Z" fill="#6b7a58" opacity="0.68"/>
+         <path d="M126 16 C132 23, 140 24, 142 18 C138 14, 132 13, 126 16 Z" fill="#6b7a58" opacity="0.68"/>
+         <circle class="ch-lantern-halo" cx="90" cy="64" r="38" fill="url(#lanternGlow)"/>
+         <g class="ch-lantern-swing">
+           <line x1="90" y1="14" x2="90" y2="42" stroke="#5d4c3e" stroke-width="1.4"/>
+           <path d="M78 42 H102 L106 49 H74 Z" fill="#5d4c3e"/>
+           <rect x="77" y="49" width="26" height="30" rx="6" fill="#f7d488" stroke="#8a6220" stroke-width="1.5"/>
+           <ellipse cx="90" cy="64" rx="5.5" ry="9" fill="#fff4d1" opacity="0.92"/>
+           <path d="M75 79 H105 L101 85 H79 Z" fill="#5d4c3e"/>
+         </g>
+       </svg>`,
+
+      // Ch 05: மீண்டும் மலரும் நான் — Rising Blooming Lotus & Golden Pollen
+      `<svg class="chapter-art-svg" viewBox="0 0 180 116" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+         <defs>
+           <radialGradient id="bloomAura" cx="50%" cy="62%" r="50%">
+             <stop offset="0%" stop-color="#e3ad42" stop-opacity="0.34"/>
+             <stop offset="100%" stop-color="#e3ad42" stop-opacity="0"/>
+           </radialGradient>
+         </defs>
+         <circle cx="90" cy="68" r="46" fill="url(#bloomAura)"/>
+         <g class="ch-lotus-bloom">
+           <path d="M90 36 C78 54, 78 74, 90 88 C102 74, 102 54, 90 36 Z" fill="#dda433" opacity="0.9"/>
+           <path d="M90 88 C70 84, 58 68, 60 48 C74 52, 84 68, 90 88 Z" fill="#c78348" opacity="0.72"/>
+           <path d="M90 88 C110 84, 122 68, 120 48 C106 52, 96 68, 90 88 Z" fill="#c78348" opacity="0.72"/>
+           <path d="M90 90 C66 94, 48 84, 42 68 C58 66, 76 76, 90 90 Z" fill="#9f6c3c" opacity="0.46"/>
+           <path d="M90 90 C114 94, 132 84, 138 68 C122 66, 104 76, 90 90 Z" fill="#9f6c3c" opacity="0.46"/>
+           <path d="M58 96 Q90 102 122 96" fill="none" stroke="#8a6c34" stroke-width="1.4" stroke-linecap="round" opacity="0.6"/>
+         </g>
+         <circle class="ch-pollen" cx="72" cy="36" r="2.2" fill="#d99f2c"/>
+         <circle class="ch-pollen m2" cx="92" cy="24" r="1.9" fill="#d99f2c"/>
+         <circle class="ch-pollen m3" cx="112" cy="38" r="2.1" fill="#d99f2c"/>
+       </svg>`
+    ];
+    return arts[chapterIdx] || "";
+  }
+
   function buildAuthor3DShowcaseHTML() {
     const photo = cfg.authorPhoto
       ? `<div class="author-3d-stage" data-open-spotlight title="பெரிதாக 3D-ல் பார்க்க கிளிக் செய்க">
@@ -502,10 +612,15 @@
     if (page.type === "chapter") {
       return `
         <div class="paper-inner">
-          <div class="chapter-layout">
-            <p class="chapter-label">${escapeHtml(page.label)}</p>
-            <h2 class="chapter-title">${escapeHtml(page.title)}</h2>
-            <p class="chapter-epigraph">${escapeHtml(page.epigraph)}</p>
+          <div class="page-scroll-body">
+            <div class="page-fit-inner">
+              <div class="chapter-layout">
+                <div class="chapter-art-stage">${buildChapterArtSVG(page.chapterNum)}</div>
+                <p class="chapter-label">${escapeHtml(page.label)}</p>
+                <h2 class="chapter-title">${escapeHtml(page.title)}</h2>
+                <p class="chapter-epigraph">${escapeHtml(page.epigraph)}</p>
+              </div>
+            </div>
           </div>
           ${footerNum}
           ${watermark}
