@@ -953,9 +953,11 @@ body {
   scrollbar-color: rgba(138, 108, 52, 0.35) transparent;
 }
 
+/* Explicit em-proportional root so JS --fit cleanly shrinks font, line-height & spacing together */
 .page-fit-inner {
   width: 100%;
-  transform-origin: top center;
+  flex-shrink: 0;
+  font-size: 16px;
 }
 
 /* Title Page (PDF Page 3) */
@@ -999,9 +1001,8 @@ body {
   margin-top: -12px;
 }
 
-/* Note Pages (Dedication, Author's Note, Closing Note) */
+/* Note Pages (Dedication, Author's Note, Closing Note) — pure em units for clean exact fit */
 .note-layout {
-  flex: 1;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -1009,24 +1010,24 @@ body {
 
 .note-heading {
   font-family: "Noto Serif Tamil", serif;
-  font-size: clamp(1.06rem, 1.45vw, 1.32rem);
+  font-size: 1.24em;
   font-weight: 700;
   text-align: center;
   color: var(--paper-ink);
-  margin-bottom: clamp(10px, 1.8vh, 20px);
+  margin-bottom: 0.9em;
 }
 
 .note-salutation {
   font-family: "Noto Serif Tamil", serif;
-  font-size: 0.85rem;
+  font-size: 0.88em;
   color: var(--paper-ink);
-  margin-bottom: 8px;
+  margin-bottom: 0.55em;
 }
 
 .note-body {
   font-family: "Noto Serif Tamil", serif;
-  font-size: clamp(0.75rem, 0.92vw, 0.84rem);
-  line-height: 1.7;
+  font-size: 0.82em;
+  line-height: 1.66;
   color: var(--paper-ink);
   white-space: pre-line;
 }
@@ -1034,31 +1035,31 @@ body {
 .note-body.is-italic {
   font-style: italic;
   text-align: center;
-  line-height: 2;
-  font-size: clamp(0.86rem, 1.05vw, 0.96rem);
+  line-height: 1.95;
+  font-size: 0.94em;
 }
 
 .note-signature {
   font-family: "Noto Serif Tamil", serif;
-  font-size: 0.86rem;
+  font-size: 0.86em;
   font-style: italic;
   text-align: right;
   color: var(--paper-ink);
-  margin-top: 12px;
+  margin-top: 0.85em;
 }
 
-/* Interactive Table of Contents Pages (PDF Pages 6–7) */
+/* Interactive Table of Contents Pages (PDF Pages 6–7) — pure em units */
 .toc-heading {
   font-family: "Noto Serif Tamil", serif;
-  font-size: 1.12rem;
+  font-size: 1.12em;
   font-weight: 700;
   text-align: center;
   color: var(--paper-ink);
-  margin-bottom: 6px;
+  margin-bottom: 0.42em;
 }
 
 .toc-section {
-  margin-bottom: 5px;
+  margin-bottom: 0.34em;
 }
 
 .toc-chapter-btn {
@@ -1069,11 +1070,11 @@ body {
   border: none;
   cursor: pointer;
   font-family: "Noto Serif Tamil", serif;
-  font-size: 0.72rem;
+  font-size: 0.76em;
   font-weight: 700;
   line-height: 1.38;
   color: var(--paper-ink);
-  padding: 2px 0 1px;
+  padding: 0.14em 0 0.08em;
   transition: color 0.16s ease;
 }
 
@@ -1087,10 +1088,10 @@ body {
   border: none;
   cursor: pointer;
   font-family: "Noto Serif Tamil", serif;
-  font-size: 0.66rem;
-  line-height: 1.4;
+  font-size: 0.69em;
+  line-height: 1.42;
   color: var(--paper-muted);
-  padding: 0 0 0 8px;
+  padding: 0.04em 0 0.04em 0.65em;
   border-radius: 3px;
   transition: background 0.14s ease, color 0.14s ease;
 }
@@ -1138,39 +1139,38 @@ body {
   padding-left: 8px;
 }
 
-/* Poem Pages (1–50) */
+/* Poem Pages (1–50) — pure em units for clean exact fit */
 .poem-layout {
-  flex: 1;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 4px 2px;
+  padding: 0.2em 0.1em;
 }
 
 .poem-title {
   font-family: "Noto Serif Tamil", serif;
-  font-size: clamp(0.92rem, 1.18vw, 1.06rem);
+  font-size: 1.02em;
   font-weight: 700;
   color: var(--paper-ink);
-  line-height: 1.5;
-  margin-bottom: clamp(12px, 2vh, 18px);
+  line-height: 1.45;
+  margin-bottom: 0.9em;
 }
 
 .poem-stanza {
   font-family: "Noto Serif Tamil", serif;
-  font-size: clamp(0.73rem, 0.9vw, 0.83rem);
+  font-size: 0.85em;
   line-height: 1.72;
   color: var(--paper-ink);
   white-space: pre-line;
-  margin-bottom: clamp(7px, 1.1vh, 11px);
+  margin-bottom: 0.68em;
 }
 
 .poem-stanza:last-of-type { margin-bottom: 0; }
 
 .poem-diamonds {
   text-align: center;
-  margin-top: clamp(12px, 1.8vh, 18px);
-  font-size: 0.68rem;
+  margin-top: 0.95em;
+  font-size: 0.68em;
   letter-spacing: 0.35em;
   color: var(--accent-diamond);
   opacity: 0.78;
