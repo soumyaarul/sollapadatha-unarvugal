@@ -163,6 +163,7 @@
       source.start();
 
       rainNodes = { source, gain };
+      if (window.__startAmbientLoop) window.__startAmbientLoop();
       showToast("மெல்லிய மழை ஓசை ஆன் 🌧️");
     } else if (rainNodes) {
       const { source, gain } = rainNodes;
@@ -192,7 +193,7 @@
     resize();
     window.addEventListener("resize", resize);
 
-    const motes = Array.from({ length: 34 }, () => ({
+    const motes = Array.from({ length: state.isMobile ? 10 : 34 }, () => ({
       x: Math.random() * w,
       y: Math.random() * h,
       r: 0.7 + Math.random() * 1.9,
@@ -201,7 +202,7 @@
       a: 0.16 + Math.random() * 0.34
     }));
 
-    const drops = Array.from({ length: 85 }, () => ({
+    const drops = Array.from({ length: state.isMobile ? 32 : 85 }, () => ({
       x: Math.random() * w,
       y: Math.random() * h,
       len: 12 + Math.random() * 18,
@@ -209,6 +210,7 @@
       a: 0.08 + Math.random() * 0.14
     }));
 
+    let rafId = null;
     function draw() {
       ctx.clearRect(0, 0, w, h);
 
@@ -241,9 +243,17 @@
         }
       }
 
-      requestAnimationFrame(draw);
+      // Skip continuous 60fps canvas loop on mobile unless rain is active
+      if (!state.isMobile || state.rainEnabled) {
+        rafId = requestAnimationFrame(draw);
+      } else {
+        rafId = null;
+      }
     }
-    requestAnimationFrame(draw);
+    window.__startAmbientLoop = () => {
+      if (!rafId) rafId = requestAnimationFrame(draw);
+    };
+    draw();
   }
 
   // ============================================================
@@ -336,7 +346,7 @@
           <p class="cover-tagline">${escapeHtml(cfg.tagline || data.tagline)}</p>
         </div>
         <div class="cover-art-wrap">${buildCoverArtSVG()}</div>
-        <div>
+        <div class="real-cover-footer">
           <div class="cover-gold-bar"></div>
           <p class="cover-author-main">${escapeHtml(cfg.author || data.author)}</p>
           <p class="cover-category">${escapeHtml(cfg.category || data.category)}</p>
@@ -814,47 +824,44 @@
   // element scales cleanly in native layout flow with ZERO zoom
   // quirks, ZERO wrapping glitches, and ZERO cut-off lines!
   // ============================================================
-  function fitAllPages() {
+  function fitSingleBox(box) {
+    const inner = box.querySelector(".page-fit-inner");
+    if (!inner) return;
     const basePx = state.isMobile ? 14.5 : 15.5;
     const minPx = 7.5;
 
-    document.querySelectorAll(".page-scroll-body").forEach((box) => {
-      const inner = box.querySelector(".page-fit-inner");
-      if (!inner) return;
+    inner.style.fontSize = `${basePx}px`;
+    inner.style.zoom = "";
+    inner.style.transform = "";
+    box.scrollTop = 0;
+    box.classList.remove("is-overflow-fallback");
+    box.style.justifyContent = "center";
 
-      inner.style.fontSize = `${basePx}px`;
-      inner.style.zoom = "";
-      inner.style.transform = "";
-      box.scrollTop = 0;
-      box.classList.remove("is-overflow-fallback");
-      box.style.justifyContent = "center";
+    const availH = box.clientHeight;
+    if (availH <= 0) return;
 
-      const availH = box.clientHeight;
-      if (availH <= 0) return;
-
-      let px = basePx;
-      if (inner.scrollHeight > availH - 2) {
-        box.style.justifyContent = "flex-start";
-        // Binary search for the LARGEST crisp font-size where 100% fits cleanly!
-        let lo = minPx;
-        let hi = basePx;
-        for (let i = 0; i < 12; i++) {
-          const mid = (lo + hi) / 2;
-          inner.style.fontSize = `${mid.toFixed(2)}px`;
-          if (inner.scrollHeight <= availH - 4) {
-            lo = mid;
-          } else {
-            hi = mid;
-          }
-        }
-        px = lo;
-        inner.style.fontSize = `${Math.floor(px * 10) / 10}px`;
-
-        // Safety fallback only if mathematically still taller at minPx
-        if (inner.scrollHeight > availH + 1) {
-          box.classList.add("is-overflow-fallback");
-        }
+    if (inner.scrollHeight > availH - 2) {
+      box.style.justifyContent = "flex-start";
+      let lo = minPx;
+      let hi = basePx;
+      for (let i = 0; i < 12; i++) {
+        const mid = (lo + hi) / 2;
+        inner.style.fontSize = `${mid.toFixed(2)}px`;
+        if (inner.scrollHeight <= availH - 4) lo = mid;
+        else hi = mid;
       }
+      inner.style.fontSize = `${Math.floor(lo * 10) / 10}px`;
+      if (inner.scrollHeight > availH + 1) {
+        box.classList.add("is-overflow-fallback");
+      }
+    }
+  }
+
+  function fitAllPages() {
+    document.querySelectorAll(".page-scroll-body").forEach((box) => {
+      // Skip display:none offscreen sheets on mobile for instant load
+      if (state.isMobile && box.closest(".mobile-offscreen")) return;
+      fitSingleBox(box);
     });
   }
 
@@ -876,12 +883,20 @@
 
     if (state.isMobile) {
       const idx = state.currentMobileIndex;
+      // Mount ONLY [idx-1, idx, idx+1] in GPU compositor (21x lighter -> silky 60fps on phones!)
       state.sheets.forEach((s, i) => {
         const isFlipped = i < idx;
+        const near = Math.abs(i - idx) <= 1;
+        s.el.classList.toggle("mobile-offscreen", !near);
+        s.el.classList.toggle("is-visible-sheet", i === idx);
         s.el.classList.toggle("flipped", isFlipped);
-        s.el.style.opacity = isFlipped ? "0" : "1";
+        s.el.style.opacity = i === idx ? "1" : "0";
         s.el.style.pointerEvents = i === idx ? "auto" : "none";
-        s.el.style.zIndex = i === flippedIdx ? total + 5 : isFlipped ? i + 1 : total - i;
+        s.el.style.zIndex = i === flippedIdx ? total + 5 : i === idx ? 10 : isFlipped ? 1 : 5;
+        if (near) {
+          const box = s.el.querySelector(".page-scroll-body");
+          if (box && box.clientHeight > 0) fitSingleBox(box);
+        }
       });
 
       const progress = total > 1 ? idx / (total - 1) : 0;
@@ -908,6 +923,8 @@
 
       state.sheets.forEach((s, i) => {
         const isFlipped = i < cs;
+        const visibleDesktop = i === cs || i === cs - 1 || i === flippedIdx;
+        s.el.classList.toggle("is-visible-sheet", visibleDesktop);
         s.el.classList.toggle("flipped", isFlipped);
         if (animateFlip && i === flippedIdx) {
           s.el.classList.add("flipping");
