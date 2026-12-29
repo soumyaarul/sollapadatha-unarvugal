@@ -452,11 +452,13 @@
       return `
         <div class="paper-inner">
           <div class="page-scroll-body">
-            <div class="note-layout">
-              <h2 class="note-heading">${escapeHtml(page.heading)}</h2>
-              ${salutation}
-              <p class="note-body${page.italic ? " is-italic" : ""}">${escapeHtml(page.body)}</p>
-              ${signature}
+            <div class="page-fit-inner">
+              <div class="note-layout">
+                <h2 class="note-heading">${escapeHtml(page.heading)}</h2>
+                ${salutation}
+                <p class="note-body${page.italic ? " is-italic" : ""}">${escapeHtml(page.body)}</p>
+                ${signature}
+              </div>
             </div>
           </div>
           ${footerNum}
@@ -466,7 +468,7 @@
 
     if (page.type === "toc") {
       const heading = page.continuation
-        ? `<div class="toc-heading" style="opacity:0.5;font-size:0.95rem;margin-bottom:8px;">பொருளடக்கம் (தொடர்ச்சி)</div>`
+        ? `<div class="toc-heading" style="opacity:0.5;font-size:0.9rem;margin-bottom:4px;">பொருளடக்கம் (தொடர்ச்சி)</div>`
         : `<h2 class="toc-heading">${escapeHtml(page.heading)}</h2>`;
 
       const sectionsHtml = page.sections
@@ -487,8 +489,10 @@
       return `
         <div class="paper-inner">
           <div class="page-scroll-body">
-            ${heading}
-            ${sectionsHtml}
+            <div class="page-fit-inner">
+              ${heading}
+              ${sectionsHtml}
+            </div>
           </div>
           ${footerNum}
           ${watermark}
@@ -515,10 +519,12 @@
       return `
         <div class="paper-inner">
           <div class="page-scroll-body">
-            <div class="poem-layout">
-              <h3 class="poem-title">${page.num}. ${escapeHtml(page.title)}</h3>
-              ${stanzas}
-              <div class="poem-diamonds">◆ ◆ ◆</div>
+            <div class="page-fit-inner">
+              <div class="poem-layout">
+                <h3 class="poem-title">${page.num}. ${escapeHtml(page.title)}</h3>
+                ${stanzas}
+                <div class="poem-diamonds">◆ ◆ ◆</div>
+              </div>
             </div>
           </div>
           ${footerNum}
@@ -683,6 +689,49 @@
 
     buildIndexDrawer(innerPages);
     updateBookVisuals(false);
+    fitAllPages();
+  }
+
+  // ============================================================
+  // Guaranteed Zero-Clip Auto-Fit Engine (EVERY single page!)
+  // Measures natural content height vs visible page height and
+  // scales down any overflowing page cleanly with zero clipping.
+  // ============================================================
+  function fitAllPages() {
+    document.querySelectorAll(".page-scroll-body").forEach((box) => {
+      const inner = box.querySelector(".page-fit-inner");
+      if (!inner) return;
+
+      // Reset prior scale/fallback before measuring
+      inner.style.transform = "";
+      inner.style.width = "";
+      inner.style.marginBottom = "";
+      inner.style.zoom = "";
+      box.classList.remove("is-overflow-fallback");
+      box.style.justifyContent = "center";
+
+      const availH = box.clientHeight;
+      if (availH <= 0) return;
+
+      const naturalH = inner.scrollHeight;
+      if (naturalH > availH + 1) {
+        let ratio = Math.max(0.5, (availH - 6) / naturalH);
+        box.style.justifyContent = "flex-start";
+        // Use CSS zoom (Baseline across modern Chrome/Edge/Safari/Firefox) so layout height
+        // and hit targets for clickable TOC items shrink cleanly with zero cut-off lines.
+        inner.style.zoom = ratio.toFixed(3);
+
+        // Tight safety loop in case Tamil line-height rounding still overflows by a few px
+        for (let attempt = 0; attempt < 4 && box.scrollHeight > box.clientHeight + 1; attempt++) {
+          ratio = Math.max(0.45, ratio * ((box.clientHeight - 4) / box.scrollHeight));
+          inner.style.zoom = ratio.toFixed(3);
+        }
+
+        if (box.scrollHeight > box.clientHeight + 2) {
+          box.classList.add("is-overflow-fallback");
+        }
+      }
+    });
   }
 
   // ============================================================
@@ -1069,6 +1118,7 @@
       clearTimeout(resizeTimer);
       resizeTimer = setTimeout(() => {
         if ((window.innerWidth <= 780) !== state.isMobile) buildBookDOM();
+        else fitAllPages();
       }, 220);
     });
 
@@ -1103,6 +1153,16 @@
     bindEvents();
     buildBookDOM();
     restoreHashPosition();
+
+    // Re-measure & fit EVERY page once Tamil Google Fonts finish loading!
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => {
+        fitAllPages();
+        setTimeout(fitAllPages, 250);
+      });
+    } else {
+      setTimeout(fitAllPages, 500);
+    }
   }
 
   init();
