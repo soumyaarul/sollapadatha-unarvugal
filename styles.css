@@ -406,24 +406,28 @@ body {
 
 /* Guarantee hidden faces never occlude or intercept clicks on either side */
 .sheet:not(.flipped) .page-face.back {
-  visibility: hidden;
-  pointer-events: none;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  opacity: 0;
 }
 .sheet.flipped .page-face.front {
-  visibility: hidden;
-  pointer-events: none;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  opacity: 0;
 }
 .sheet.flipped .page-face.back {
-  visibility: visible;
-  pointer-events: auto;
+  visibility: visible !important;
+  pointer-events: auto !important;
+  opacity: 1;
 }
 .sheet:not(.flipped) .page-face.front {
-  visibility: visible;
-  pointer-events: auto;
+  visibility: visible !important;
+  pointer-events: auto !important;
+  opacity: 1;
 }
 .sheet.flipping .page-face.front,
 .sheet.flipping .page-face.back {
-  transition: visibility 0s linear 0.44s;
+  transition: visibility 0s linear 0.44s, opacity 0.08s linear 0.4s;
 }
 
 .sheet-sheen {
