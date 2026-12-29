@@ -576,16 +576,16 @@ body {
    3D Pop-Up Author Portrait & 3D Rotating Nameplate Showcase
    ============================================================ */
 .back-cover-inner {
-  width: calc(100% - 34px);
-  height: calc(100% - 34px);
-  padding: clamp(22px, 3.2vh, 30px) 22px;
+  width: calc(100% - 30px);
+  height: calc(100% - 30px);
+  padding: clamp(18px, 2.5vh, 26px) 18px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
   text-align: center;
   border: 1px solid rgba(221, 164, 51, 0.36);
-  margin: 17px;
+  margin: 15px;
   border-radius: 6px;
   transform-style: preserve-3d;
   position: relative;
@@ -602,8 +602,8 @@ body {
 
 .back-quote {
   font-family: "Noto Serif Tamil", serif;
-  font-size: clamp(0.86rem, 1.1vw, 0.98rem);
-  line-height: 1.9;
+  font-size: clamp(0.8rem, 1.02vw, 0.92rem);
+  line-height: 1.8;
   white-space: pre-line;
   color: rgba(232, 224, 212, 0.92);
 }
@@ -612,14 +612,14 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
   transform-style: preserve-3d;
 }
 
 .author-3d-stage {
   position: relative;
-  width: clamp(134px, 19vh, 168px);
-  height: clamp(134px, 19vh, 168px);
+  width: clamp(178px, 26vh, 228px);
+  height: clamp(178px, 26vh, 228px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -705,13 +705,13 @@ body {
   100% { transform: rotateX(62deg) rotateY(-22deg) rotateZ(360deg); }
 }
 
-/* Floating 3D Pop-Up Portrait Medallion */
+/* Floating 3D Pop-Up Portrait Medallion (Enlarged!) */
 .author-portrait-ring {
   position: relative;
-  width: clamp(98px, 14vh, 126px);
-  height: clamp(98px, 14vh, 126px);
+  width: clamp(138px, 21vh, 182px);
+  height: clamp(138px, 21vh, 182px);
   border-radius: 50%;
-  padding: 4px;
+  padding: 5px;
   background: linear-gradient(145deg, #fce29f 0%, var(--cover-gold) 48%, #7d5717 100%);
   box-shadow:
     0 18px 36px rgba(0, 0, 0, 0.58),
@@ -852,12 +852,12 @@ body {
 
 .spotlight-card {
   position: relative;
-  width: min(360px, 92vw);
-  padding: 40px 28px 34px;
+  width: min(410px, 94vw);
+  padding: 42px 28px 34px;
   border-radius: 22px;
   border: 1px solid rgba(235, 194, 102, 0.42);
   background:
-    radial-gradient(circle at 50% 24%, rgba(223, 169, 65, 0.2), transparent 56%),
+    radial-gradient(circle at 50% 28%, rgba(223, 169, 65, 0.22), transparent 58%),
     linear-gradient(165deg, #1c2a44 0%, #0f1728 100%);
   box-shadow: 0 28px 80px rgba(0, 0, 0, 0.72);
   display: flex;
@@ -869,13 +869,13 @@ body {
 }
 
 .spotlight-card .author-3d-stage {
-  width: 210px;
-  height: 210px;
+  width: 264px;
+  height: 264px;
 }
 
 .spotlight-card .author-portrait-ring {
-  width: 162px;
-  height: 162px;
+  width: 224px;
+  height: 224px;
 }
 
 .spotlight-card .author-name-3d-scene {
@@ -905,8 +905,8 @@ body {
 }
 
 .author-sig-avatar {
-  width: 42px;
-  height: 42px;
+  width: 52px;
+  height: 52px;
   border-radius: 50%;
   object-fit: cover;
   object-position: center 22%;
@@ -1101,42 +1101,148 @@ body {
   color: var(--paper-ink);
 }
 
-/* Chapter Opener Pages */
+/* ============================================================
+   Option B: Classy Animated 3D Pop-Up Chapter Illustrations
+   ============================================================ */
 .chapter-layout {
-  flex: 1;
   display: flex;
   flex-direction: column;
+  align-items: center;
   justify-content: center;
   padding: 0 6px;
+  transform-style: preserve-3d;
+}
+
+.chapter-art-stage {
+  position: relative;
+  width: clamp(138px, 19vh, 190px);
+  height: clamp(92px, 13vh, 128px);
+  margin: 0 auto 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translateZ(26px);
+  transform-style: preserve-3d;
+  filter: drop-shadow(0 12px 20px rgba(34, 35, 44, 0.14));
+  pointer-events: none;
+}
+
+.chapter-art-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Ch 1: Moon glow + drifting breeze + twinkling stars */
+.ch-moon-float { animation: moonFloat 5.2s ease-in-out infinite; transform-origin: center; }
+.ch-star-twinkle { animation: starTwinkle 2.8s ease-in-out infinite; }
+.ch-star-twinkle.d2 { animation-delay: 0.9s; }
+.ch-star-twinkle.d3 { animation-delay: 1.7s; }
+.ch-breeze { stroke-dasharray: 90; stroke-dashoffset: 90; animation: drawBreeze 4.8s ease-in-out infinite; }
+
+@keyframes moonFloat {
+  0%, 100% { transform: translateY(0px) rotate(-2deg); }
+  50% { transform: translateY(-6px) rotate(2deg); }
+}
+@keyframes starTwinkle {
+  0%, 100% { opacity: 0.25; transform: scale(0.8); }
+  50% { opacity: 0.95; transform: scale(1.2); }
+}
+@keyframes drawBreeze {
+  0% { stroke-dashoffset: 90; opacity: 0; }
+  35%, 65% { stroke-dashoffset: 0; opacity: 0.72; }
+  100% { stroke-dashoffset: -90; opacity: 0; }
+}
+
+/* Ch 2: Floating petals & gentle pulse heart-arc */
+.ch-petal { animation: petalDrift 6s ease-in-out infinite; transform-origin: center; }
+.ch-petal.p2 { animation-delay: 1.8s; }
+.ch-petal.p3 { animation-delay: 3.4s; }
+.ch-heart-glow { animation: softScalePulse 3.6s ease-in-out infinite; transform-origin: center; }
+
+@keyframes petalDrift {
+  0% { transform: translate(0, -6px) rotate(0deg); opacity: 0; }
+  20%, 80% { opacity: 0.85; }
+  100% { transform: translate(14px, 18px) rotate(42deg); opacity: 0; }
+}
+@keyframes softScalePulse {
+  0%, 100% { transform: scale(0.96); opacity: 0.8; }
+  50% { transform: scale(1.05); opacity: 1; }
+}
+
+/* Ch 3: Gentle rain drops + swaying letter/leaf */
+.ch-raindrop { animation: dropFall 2.6s ease-in infinite; }
+.ch-raindrop.r2 { animation-delay: 0.8s; }
+.ch-raindrop.r3 { animation-delay: 1.6s; }
+.ch-raindrop.r4 { animation-delay: 2.1s; }
+.ch-leaf-sway { animation: leafSway 4.6s ease-in-out infinite; transform-origin: top center; }
+
+@keyframes dropFall {
+  0% { transform: translateY(-10px); opacity: 0; }
+  25%, 75% { opacity: 0.75; }
+  100% { transform: translateY(24px); opacity: 0; }
+}
+@keyframes leafSway {
+  0%, 100% { transform: rotate(-4deg) translateY(0); }
+  50% { transform: rotate(5deg) translateY(3px); }
+}
+
+/* Ch 4: Warm swinging lantern & gentle branch */
+.ch-lantern-swing { animation: lanternSwing 4.8s ease-in-out infinite; transform-origin: 90px 14px; }
+.ch-lantern-halo { animation: auraLantern 3.2s ease-in-out infinite; transform-origin: 90px 62px; }
+
+@keyframes lanternSwing {
+  0%, 100% { transform: rotate(-3.5deg); }
+  50% { transform: rotate(3.5deg); }
+}
+@keyframes auraLantern {
+  0%, 100% { opacity: 0.28; transform: scale(0.92); }
+  50% { opacity: 0.62; transform: scale(1.16); }
+}
+
+/* Ch 5: Blooming lotus rising gently + golden pollen motes */
+.ch-lotus-bloom { animation: lotusRise 5s ease-in-out infinite; transform-origin: 90px 92px; }
+.ch-pollen { animation: pollenLift 4.4s ease-in-out infinite; }
+.ch-pollen.m2 { animation-delay: 1.2s; }
+.ch-pollen.m3 { animation-delay: 2.5s; }
+
+@keyframes lotusRise {
+  0%, 100% { transform: translateY(2px) scale(0.97); }
+  50% { transform: translateY(-4px) scale(1.03); }
+}
+@keyframes pollenLift {
+  0% { transform: translateY(6px); opacity: 0; }
+  40%, 70% { opacity: 0.9; }
+  100% { transform: translateY(-18px); opacity: 0; }
 }
 
 .chapter-label {
   font-family: "Noto Serif Tamil", serif;
-  font-size: 0.84rem;
+  font-size: 0.84em;
   color: var(--paper-muted);
   text-align: center;
-  margin-bottom: 10px;
+  margin-bottom: 0.5em;
 }
 
 .chapter-title {
   font-family: "Noto Serif Tamil", serif;
-  font-size: clamp(1.16rem, 1.5vw, 1.38rem);
+  font-size: 1.26em;
   font-weight: 700;
   text-align: center;
-  line-height: 1.55;
+  line-height: 1.5;
   color: var(--paper-ink);
-  margin-bottom: 30px;
+  margin-bottom: 1.25em;
 }
 
 .chapter-epigraph {
   font-family: "Noto Serif Tamil", serif;
   font-style: italic;
-  font-size: clamp(0.86rem, 1.05vw, 0.96rem);
-  line-height: 2;
+  font-size: 0.9em;
+  line-height: 1.92;
   color: var(--paper-ink);
   white-space: pre-line;
   opacity: 0.9;
-  padding-left: 8px;
+  text-align: center;
 }
 
 /* Poem Pages (1–50) — pure em units for clean exact fit */
