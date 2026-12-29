@@ -387,6 +387,7 @@ body {
 }
 
 .page-face.front {
+  transform: translateZ(1px);
   border-radius: 2px 8px 8px 2px;
   box-shadow:
     inset 20px 0 30px -14px rgba(20, 14, 10, 0.2),
@@ -395,12 +396,34 @@ body {
 }
 
 .page-face.back {
-  transform: rotateY(180deg);
+  transform: rotateY(180deg) translateZ(1px);
   border-radius: 8px 2px 2px 8px;
   box-shadow:
     inset -20px 0 30px -14px rgba(20, 14, 10, 0.2),
     inset 2px 0 0 rgba(0, 0, 0, 0.05),
     -6px 10px 26px rgba(0, 0, 0, 0.24);
+}
+
+/* Guarantee hidden faces never occlude or intercept clicks on either side */
+.sheet:not(.flipped) .page-face.back {
+  visibility: hidden;
+  pointer-events: none;
+}
+.sheet.flipped .page-face.front {
+  visibility: hidden;
+  pointer-events: none;
+}
+.sheet.flipped .page-face.back {
+  visibility: visible;
+  pointer-events: auto;
+}
+.sheet:not(.flipped) .page-face.front {
+  visibility: visible;
+  pointer-events: auto;
+}
+.sheet.flipping .page-face.front,
+.sheet.flipping .page-face.back {
+  transition: visibility 0s linear 0.44s;
 }
 
 .sheet-sheen {
