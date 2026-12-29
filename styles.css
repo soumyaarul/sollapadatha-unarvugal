@@ -77,6 +77,7 @@ html,
 body {
   width: 100%;
   height: 100%;
+  height: 100dvh;
   overflow: hidden;
   font-family: "Hind Madurai", "Noto Serif Tamil", system-ui, sans-serif;
   background: radial-gradient(ellipse at 50% 42%, var(--bg-2) 0%, var(--bg-1) 62%, var(--bg-3) 100%);
@@ -493,73 +494,66 @@ body {
   position: relative;
   width: 100%;
   height: 100%;
+  min-height: 0;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
   text-align: center;
-  padding: clamp(28px, 4.5vh, 46px) 24px clamp(20px, 3vh, 30px);
+  gap: clamp(6px, 1.2vh, 14px);
+  padding: clamp(20px, 3.6vh, 42px) clamp(16px, 3vw, 24px) clamp(16px, 2.6vh, 28px);
   z-index: 2;
 }
 
-.real-cover-header {
+.real-cover-header,
+.real-cover-footer {
   width: 100%;
+  flex-shrink: 0;
 }
 
 .cover-word-1 {
   font-family: "Noto Serif Tamil", serif;
-  font-size: clamp(1.7rem, 2.7vw, 2.35rem);
+  font-size: clamp(1.38rem, 2.7vw, 2.3rem);
   font-weight: 700;
-  line-height: 1.28;
+  line-height: 1.38;
   color: var(--cover-cream);
   letter-spacing: 0.01em;
 }
 
 .cover-word-2 {
   font-family: "Noto Serif Tamil", serif;
-  font-size: clamp(1.7rem, 2.7vw, 2.35rem);
+  font-size: clamp(1.38rem, 2.7vw, 2.3rem);
   font-weight: 700;
-  line-height: 1.32;
-  background: linear-gradient(
-    110deg,
-    #d49724 0%,
-    #f6d687 40%,
-    #fff3cf 50%,
-    #dfa431 62%,
-    #c6891d 100%
-  );
-  background-size: 220% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  filter: drop-shadow(0 2px 16px rgba(221, 164, 51, 0.25));
-  animation: goldShimmer 5.5s ease-in-out infinite;
-}
-
-@keyframes goldShimmer {
-  0%, 100% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
+  line-height: 1.38;
+  color: #e6b042;
+  text-shadow: 0 2px 14px rgba(221, 164, 51, 0.28);
 }
 
 .cover-tagline {
   font-family: "Noto Serif Tamil", serif;
-  font-size: clamp(0.76rem, 0.96vw, 0.9rem);
+  font-size: clamp(0.72rem, 0.96vw, 0.88rem);
+  line-height: 1.5;
   color: rgba(232, 224, 212, 0.88);
-  margin-top: 10px;
+  margin-top: 6px;
 }
 
 .cover-art-wrap {
   width: 100%;
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
-  flex: 1;
-  padding: 6px 0;
+  padding: 2px 0;
 }
 
 .cover-art-svg {
-  width: 100%;
-  max-height: clamp(190px, 30vh, 270px);
+  width: auto;
+  height: 100%;
+  max-width: 100%;
+  max-height: clamp(120px, 30vh, 270px);
   display: block;
 }
 
@@ -1593,33 +1587,133 @@ body {
   }
 }
 
-/* Responsive Mobile Single-Page Mode */
+/* Responsive Mobile Single-Page Mode — GPU-light 60fps & zero overlap */
 @media (max-width: 780px) {
   :root {
-    --page-w: min(90vw, 400px);
-    --page-h: min(calc(100vh - 156px), 640px);
+    --page-w: min(90vw, 390px);
+    --page-h: min(calc(100dvh - 168px), 620px);
+  }
+
+  /* Kill heavy mobile GPU effects that cause lag/flicker on real phones */
+  .candle-glow {
+    animation: none;
+    opacity: 0.72;
+  }
+  .book-shadow {
+    display: none;
+  }
+  .icon-btn,
+  .control-dock,
+  .index-drawer {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .control-dock {
+    background: rgba(14, 20, 34, 0.92);
+    bottom: max(12px, env(safe-area-inset-bottom));
+  }
+  .icon-btn {
+    background: rgba(14, 20, 34, 0.88);
+  }
+  .index-drawer {
+    background: rgba(12, 17, 30, 0.98);
+  }
+
+  /* Solid crisp gold on mobile (zero WebKit background-clip Tamil glyph overlap) */
+  .name-face.front {
+    background: linear-gradient(135deg, #1b2842, #10192b);
+    -webkit-background-clip: border-box;
+    background-clip: border-box;
+    color: #f0c96f;
   }
 
   .stage-wrapper {
-    padding: 76px 10px 76px;
+    padding: 74px 10px 74px;
+    height: 100dvh;
   }
 
   .hint-banner {
-    top: 56px;
+    top: 52px;
     font-size: 0.67rem;
     max-width: 92vw;
     white-space: normal;
     text-align: center;
   }
 
-  .book {
-    width: var(--page-w);
-    transform: translateX(0%) !important;
+  .zoom-viewport {
+    perspective: 1400px;
   }
 
+  .book {
+    width: var(--page-w);
+    transform: none !important;
+    transform-style: flat;
+  }
+
+  .sheets-container {
+    transform-style: flat;
+  }
+
+  /* Crisp smooth card slide-fade on mobile (zero iOS preserve-3d overlap/hang!) */
   .sheet {
     left: 0;
-    transition: transform 0.72s var(--flip-ease), opacity 0.34s ease 0.24s;
+    transform-style: flat;
+    transform: translate3d(0, 0, 0);
+    transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+  }
+
+  .sheet.flipped {
+    transform: translate3d(-24%, 0, 0) scale(0.96);
+    opacity: 0;
+  }
+
+  .page-face.front {
+    transform: none;
+    border-radius: 6px;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42);
+  }
+
+  .sheet:not(.flipped) .page-face.back {
+    display: none;
+  }
+
+  .sheet.mobile-offscreen {
+    display: none !important;
+  }
+
+  /* Tight mobile front cover typography so Tamil glyphs NEVER collide */
+  .real-cover {
+    padding: 20px 16px 16px;
+    gap: 8px;
+  }
+  .cover-word-1,
+  .cover-word-2 {
+    font-size: clamp(1.28rem, 6.2vw, 1.85rem);
+    line-height: 1.42;
+  }
+  .cover-tagline {
+    font-size: clamp(0.68rem, 3.2vw, 0.82rem);
+    margin-top: 4px;
+  }
+  .cover-author-main {
+    font-size: clamp(0.98rem, 4.4vw, 1.18rem);
+  }
+  .cover-category {
+    font-size: 0.72rem;
+  }
+  .cover-cta {
+    font-size: 0.64rem;
+    margin-top: 6px;
+  }
+  .cover-gold-bar {
+    margin: 0 auto 8px;
+  }
+
+  .dock-btn,
+  .icon-btn,
+  .toc-item-btn,
+  .toc-chapter-btn {
+    touch-action: manipulation;
   }
 
   .book-spine,
@@ -1630,9 +1724,12 @@ body {
     display: none;
   }
 
-  .edge-right { left: 100%; margin-left: 0; }
+  .edge-right {
+    left: 100%;
+    margin-left: 0;
+    box-shadow: none;
+  }
   .silk-ribbon { left: 18px; }
-  .book-shadow { width: 88vw; }
 
   .control-dock {
     padding: 6px 8px;
@@ -1659,6 +1756,18 @@ body {
     min-width: 48px;
     font-size: 0.68rem;
   }
+
+  /* Pause expensive decorative animations on Back Cover SVG/rings unless active */
+  .author-orbit-1,
+  .author-orbit-2,
+  .author-portrait-ring::after {
+    animation-duration: 18s;
+  }
+}
+
+/* Pause ALL keyframe animations inside non-visible sheets for huge perf win everywhere */
+.sheet:not(.is-visible-sheet) * {
+  animation-play-state: paused !important;
 }
 
 @media (max-width: 440px) {
